@@ -1,5 +1,6 @@
 import hashlib
 import os
+import re
 import json
 from datetime import datetime
 
@@ -25,8 +26,8 @@ print("=" * 45)
 
 parola = input("Test parolası giriniz: ")
 
-while not parola:
-    parola = input("Parola boş olamaz. Tekrar giriniz: ")
+while not parola.strip():
+    parola = input("Parola boş veya yalnızca boşluklardan oluşamaz. Tekrar giriniz: ")
 
 salt = salt_uret()
 parola_hash = hash_uret(parola, salt)
@@ -40,14 +41,17 @@ print("\n--- PAROLA DOĞRULAMA ---")
 girilen_parola = input("Parolayı tekrar giriniz: ")
 girilen_salt = input("Salt değerini giriniz: ").strip()
 
-try:
-    if len(bytes.fromhex(girilen_salt)) != 16:
-        raise ValueError
-
+sonuc = False
+if not girilen_parola.strip():
+    print("Doğrulama parolası boş bırakılamaz.")
+elif not girilen_salt:
+    print("Salt boş bırakılamaz.")
+elif len(girilen_salt) != 32:
+    print("Salt 32 karakter olmalıdır.")
+elif not re.fullmatch("[0-9a-fA-F]+", girilen_salt):
+    print("Salt yalnızca 0-9, a-f ve A-F karakterlerini içerebilir.")
+else:
     sonuc = dogrula(girilen_parola, girilen_salt, parola_hash)
-except ValueError:
-    print("Geçersiz salt biçimi.")
-    sonuc = False
 
 if sonuc:
     print("Doğrulama başarılı.")
