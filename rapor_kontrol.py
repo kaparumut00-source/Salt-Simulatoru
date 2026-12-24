@@ -13,9 +13,15 @@ def raporu_kontrol_et(rapor):
         if test["benzersiz_" + alan] != sayi or test["tekrarlanan_" + alan] != 0:
             hatalar.append(alan + " sonuçlarını kontrol edin.")
 
+    basarili = 0
     for ad in ["dogru_parola_kabul", "yanlis_parola_ret", "yanlis_salt_ret"]:
         if rapor["dogrulama_testleri"][ad] is not True:
             hatalar.append("Başarısız test: " + ad)
+        else:
+            basarili += 1
+
+    if rapor["dogrulama_basari_yuzdesi"] != round(100 * basarili / 3, 2):
+        hatalar.append("Başarı yüzdesi doğrulama sonuçlarıyla uyuşmuyor.")
 
     if not rapor["bulgular"]:
         hatalar.append("Bulgu listesi boş.")

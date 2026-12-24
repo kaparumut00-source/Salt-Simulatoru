@@ -70,9 +70,18 @@ while farkli_salt == salt:
 
 yanlis_salt = dogrula(parola, farkli_salt, parola_hash)
 
+testler = {
+    "dogru_parola_kabul": dogru_test,
+    "yanlis_parola_ret": not yanlis_parola,
+    "yanlis_salt_ret": not yanlis_salt
+}
+basarili = sum(testler.values())
+basari_yuzdesi = round(100 * basarili / len(testler), 2)
+
 print("Doğru parola kabul edildi:", dogru_test)
 print("Yanlış parola reddedildi:", not yanlis_parola)
 print("Yanlış salt reddedildi:", not yanlis_salt)
+print(f"Otomatik doğrulama başarısı: {basarili}/{len(testler)} (%{basari_yuzdesi})")
 
 print("\n--- SALT FARKLILIK TESTİ ---")
 
@@ -123,7 +132,7 @@ else:
         "öneri": "Salt ve hash üretim işlemleri incelenmelidir."
     })
 
-if dogru_test and not yanlis_parola and not yanlis_salt:
+if basarili == len(testler):
     bulgular.append({
         "bulgu": "Otomatik doğrulama testleri başarılı.",
         "severity": "Low",
@@ -146,11 +155,8 @@ rapor = {
     "salt": salt,
     "hash": parola_hash,
     "kullanici_dogrulama": sonuc,
-    "dogrulama_testleri": {
-        "dogru_parola_kabul": dogru_test,
-        "yanlis_parola_ret": not yanlis_parola,
-        "yanlis_salt_ret": not yanlis_salt
-    },
+    "dogrulama_testleri": testler,
+    "dogrulama_basari_yuzdesi": basari_yuzdesi,
     "farklilik_testi": {
         "test_sayisi": test_sayisi,
         "benzersiz_salt": benzersiz_salt,

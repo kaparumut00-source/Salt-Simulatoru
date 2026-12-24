@@ -13,6 +13,7 @@
         "yanlis_parola_ret": true,
         "yanlis_salt_ret": true
     },
+    "dogrulama_basari_yuzdesi": 100.0,
     "farklilik_testi": {
         "test_sayisi": 37,
         "benzersiz_salt": 37,
