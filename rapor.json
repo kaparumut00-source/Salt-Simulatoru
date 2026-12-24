@@ -1,0 +1,40 @@
+{
+    "proje": "Salt (Tuzlama) Simülatörü",
+    "ogrenci": "Mustafa Umut Kapar",
+    "ogrenci_no": "250401037",
+    "tarih": "23.12.2026 21:09:03",
+    "algoritma": "SHA-256",
+    "salt_uzunlugu_bayt": 16,
+    "salt": "7d8ed99a1a279aff9de4d9ce63ab74f9",
+    "hash": "d19998fed73cd67c4bb5cb5c8b83725213672ae0f8b4e58abe01dd1d003abf87",
+    "kullanici_dogrulama": true,
+    "dogrulama_testleri": {
+        "dogru_parola_kabul": true,
+        "yanlis_parola_ret": true,
+        "yanlis_salt_ret": true
+    },
+    "farklilik_testi": {
+        "test_sayisi": 37,
+        "benzersiz_salt": 37,
+        "benzersiz_hash": 37,
+        "tekrarlanan_salt": 0,
+        "tekrarlanan_hash": 0
+    },
+    "bulgular": [
+        {
+            "bulgu": "Testlerde salt tekrarı görülmedi.",
+            "severity": "Low",
+            "öneri": "Rastgele salt üretimine devam edilmelidir."
+        },
+        {
+            "bulgu": "Tüm test hash değerleri farklıdır.",
+            "severity": "Low",
+            "öneri": "Her kayıt için yeni salt kullanılmalıdır."
+        },
+        {
+            "bulgu": "Otomatik doğrulama testleri başarılı.",
+            "severity": "Low",
+            "öneri": "Doğrulama testleri düzenli tekrarlanmalıdır."
+        }
+    ]
+}
