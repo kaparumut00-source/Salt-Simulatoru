@@ -157,7 +157,7 @@ rapor = {
     "bulgular": bulgular
 }
 
-with open("rapor.json", "w", encoding="utf-8") as dosya:
+with open("250401037_12_cikti.json", "w", encoding="utf-8") as dosya:
     json.dump(rapor, dosya, ensure_ascii=False, indent=4)
 
 print("\n--- BULGULAR ---")
@@ -165,5 +165,5 @@ print("\n--- BULGULAR ---")
 for bulgu in bulgular:
     print(bulgu["severity"], "-", bulgu["bulgu"])
 
-print("\nRapor başarıyla rapor.json dosyasına kaydedildi.")
+print("\nRapor başarıyla 250401037_12_cikti.json dosyasına kaydedildi.")
 print("=" * 45)

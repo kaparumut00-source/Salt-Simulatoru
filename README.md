@@ -4,11 +4,11 @@ Aynı test parolasıyla farklı salt değerleri kullanıldığında SHA-256 çı
 
 ## Deneyi çalıştırma
 
-Proje klasöründe terminal açın. Program her çalıştırmada `rapor.json` dosyasının üzerine yazar. Örneği saklamak için önce bir kopyasını alın.
+Proje klasöründe terminal açın. Program her çalıştırmada `250401037_12_cikti.json` dosyasının üzerine yazar. Örneği saklamak için önce bir kopyasını alın.
 
 ```bash
-cp rapor.json ornek_rapor.json
-python3 salt_simulatoru.py
+cp 250401037_12_cikti.json ornek_rapor.json
+python3 250401037_12.py
 ```
 
 1. Ekranda görüneceği için yalnızca deneme amaçlı bir parola girin.

@@ -29,7 +29,7 @@ def raporu_kontrol_et(rapor):
     return hatalar
 
 try:
-    with open("rapor.json", encoding="utf-8") as dosya:
+    with open("250401037_12_cikti.json", encoding="utf-8") as dosya:
         rapor = json.load(dosya)
     hatalar = raporu_kontrol_et(rapor)
 except (OSError, ValueError, KeyError, TypeError, AttributeError) as hata:
